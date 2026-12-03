@@ -1,0 +1,438 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FIND IT - DNSC Lost and Found Platform">
+  <title>FIND IT | DNSC Lost and Found</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* VIEW PICTURE BUTTON */
+    .view-picture-btn {
+      margin-top: 15px;
+      padding: 11px 24px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .view-picture-btn:hover {
+      background: #1d4ed8;
+      transform: translateY(-3px);
+    }
+
+    /* PICTURE POPUP */
+    .picture-modal {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .picture-modal.show {
+      display: flex;
+    }
+
+    .picture-modal-content {
+      position: relative;
+      background: white;
+      color: #202b3c;
+      padding: 30px;
+      border-radius: 16px;
+      text-align: center;
+      width: 100%;
+      max-width: 400px;
+      animation: popupAppear 0.3s ease;
+    }
+
+    .picture-modal-content h2 {
+      margin-bottom: 15px;
+    }
+
+    .picture-modal-content img {
+      width: 100%;
+      max-width: 280px;
+      height: 350px;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+      margin: 0 auto 15px;
+    }
+
+    .picture-modal-content p {
+      margin-top: 10px;
+    }
+
+    .close-picture {
+      position: absolute;
+      top: 12px;
+      right: 15px;
+      border: none;
+      background: transparent;
+      color: #202b3c;
+      font-size: 25px;
+      cursor: pointer;
+    }
+
+    @keyframes popupAppear {
+      from {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <header class="header">
+    <nav class="navbar container">
+      <a href="#home" class="logo">
+        <span class="logo-icon">F</span>
+        FIND IT<span class="blue-dot">.</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#team">Our Team</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">☀</button>
+        <a href="#prototype" class="nav-button">Explore FIND IT</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HOME -->
+    <section class="hero" id="home">
+      <div class="container hero-content">
+        <div class="hero-text">
+          <span class="eyebrow">DNSC LOST AND FOUND PLATFORM</span>
+
+          <h1>Lost something?<br>
+            <span>Let's FIND IT.</span>
+          </h1>
+
+          <p>
+            Finding your lost belongings on campus doesn't have to be difficult.
+            FIND IT helps students report, discover, and reconnect with their
+            missing items in one convenient platform.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#prototype" class="primary-button">Explore Our Platform →</a>
+            <button class="secondary-button" id="watchVideoBtn">
+              ▶ Watch Promotional Video
+            </button>
+          </div>
+
+          <div class="hero-note">
+            <span class="status-dot"></span>
+            Making campus lost and found easier
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-card">
+            <div class="hero-card-top">
+              <span class="mini-logo">F</span>
+              <span>FIND IT Dashboard</span>
+              <span class="online-dot"></span>
+            </div>
+
+            <div class="search-box">
+              <span>⌕</span>
+              <span>Search for lost items...</span>
+            </div>
+
+            <div class="item-preview">
+              <div class="item-icon blue-bg">🎒</div>
+              <div>
+                <h3>Lost Backpack</h3>
+                <p>Library Area · Recently reported</p>
+              </div>
+              <span class="item-arrow">→</span>
+            </div>
+
+            <div class="item-preview">
+              <div class="item-icon purple-bg">📱</div>
+              <div>
+                <h3>Found Phone</h3>
+                <p>Campus Grounds · Recently reported</p>
+              </div>
+              <span class="item-arrow">→</span>
+            </div>
+
+            <div class="hero-card-footer">
+              <span>Simple</span>
+              <span>Convenient</span>
+              <span>Accessible</span>
+            </div>
+          </div>
+
+          <div class="floating-badge">🔎 Find what matters</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTRO STRIP -->
+    <section class="intro-strip">
+      <div class="container intro-grid">
+        <div><strong>01</strong><span>Report Lost Items</span></div>
+        <div><strong>02</strong><span>Discover Found Items</span></div>
+        <div><strong>03</strong><span>Reconnect With Belongings</span></div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-visual">
+          <div class="about-icon">🔍</div>
+          <div class="about-label">A smarter way to find your things.</div>
+        </div>
+
+        <div class="about-text">
+          <span class="eyebrow">ABOUT FIND IT</span>
+          <h2>Making lost and found <span>easier for everyone.</span></h2>
+
+          <p>
+            FIND IT is a campus-based Lost and Found platform designed to help
+            students report missing belongings and discover items that have
+            been turned in or found around the school.
+          </p>
+
+          <p>
+            Our goal is to make the process more organized, accessible, and
+            convenient through a simple digital platform.
+          </p>
+
+          <a href="#features" class="text-link">Discover our features →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section alternate" id="features">
+      <div class="container">
+        <div class="section-heading center">
+          <span class="eyebrow">WHAT WE OFFER</span>
+          <h2>Features designed to <span>help you.</span></h2>
+          <p>Everything you need for a more organized campus lost and found experience.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon">📝</div>
+            <h3>Report Lost Items</h3>
+            <p>Provide details about belongings that you have misplaced on campus.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">📦</div>
+            <h3>Report Found Items</h3>
+            <p>Help other students by sharing information about items you have found.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">🔎</div>
+            <h3>Search Items</h3>
+            <p>Explore reported items and find information that matches your belongings.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">📋</div>
+            <h3>Item Details</h3>
+            <p>View descriptions, locations, and other important information about items.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">👤</div>
+            <h3>User Accounts</h3>
+            <p>Access the platform through a user login and registration interface.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">🤝</div>
+            <h3>Claiming Process</h3>
+            <p>Follow the claiming process to help verify and return belongings to their owners.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-heading center">
+          <span class="eyebrow">SIMPLE PROCESS</span>
+          <h2>How does <span>FIND IT work?</span></h2>
+          <p>A simple process that helps students reconnect with their belongings.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-number">01</span>
+            <div class="step-icon">🔐</div>
+            <h3>Access the Platform</h3>
+            <p>Open FIND IT and log in or register through the platform.</p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-number">02</span>
+            <div class="step-icon">📢</div>
+            <h3>Report or Search</h3>
+            <p>Submit a lost or found item report, or search for an existing listing.</p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-number">03</span>
+            <div class="step-icon">🤝</div>
+            <h3>Claim and Reconnect</h3>
+            <p>Follow the claiming process and coordinate the return of the item.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROTOTYPE -->
+    <section class="prototype-section" id="prototype">
+      <div class="container prototype-content">
+        <div>
+          <span class="eyebrow">EXPLORE OUR DESIGN</span>
+          <h2>Experience the FIND IT prototype.</h2>
+          <p>
+            Explore our interactive prototype and see how the FIND IT platform
+            is designed to help students report, search, and claim lost items.
+          </p>
+        </div>
+
+        <a
+          href="https://www.figma.com/make/mZP7mUP2IiHX4Ajx7genkl/findit?t=VMPJTh9vUnBzta4k-20&fullscreen=1"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="white-button">
+          View Figma Prototype →
+        </a>
+      </div>
+    </section>
+
+    <!-- TEAM -->
+    <section class="section alternate" id="team">
+      <div class="container">
+        <div class="section-heading center">
+          <span class="eyebrow">THE PEOPLE BEHIND THE IDEA</span>
+          <h2>Meet our <span>team.</span></h2>
+          <p>Three students working together to develop FIND IT.</p>
+        </div>
+
+        <div class="team-grid">
+
+          <article class="team-card">
+            <div class="team-avatar">PS</div>
+            <span class="team-role">TEAM MEMBER</span>
+            <h3>Patrick Gabriel Salud</h3>
+            <p>FIND IT Startup Team</p>
+
+            <button class="view-picture-btn" id="viewPictureBtn">
+              View Picture
+            </button>
+          </article>
+
+          <article class="team-card">
+            <div class="team-avatar">JC</div>
+            <span class="team-role">TEAM MEMBER</span>
+            <h3>Johnre Carpina</h3>
+            <p>FIND IT Startup Team</p>
+          </article>
+
+          <article class="team-card">
+            <div class="team-avatar">JT</div>
+            <span class="team-role">TEAM MEMBER</span>
+            <h3>Jerose Tahil</h3>
+            <p>FIND IT Startup Team</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PATRICK PICTURE POPUP -->
+    <div class="picture-modal" id="pictureModal" aria-hidden="true">
+      <div class="picture-modal-content">
+        <button
+          class="close-picture"
+          id="closePictureBtn"
+          aria-label="Close picture">✕</button>
+
+        <h2>Patrick Gabriel Salud</h2>
+
+        <img src="patrick.webp" alt="Patrick Gabriel Salud">
+
+        <p>FIND IT Startup Team</p>
+      </div>
+    </div>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <div class="container contact-content">
+        <span class="eyebrow">GET TO KNOW US</span>
+        <h2>Let's make lost and found <span>easier.</span></h2>
+        <p>
+          FIND IT aims to create a more organized and convenient campus
+          lost and found experience for students.
+        </p>
+        <a href="#home" class="primary-button">Back to Home ↑</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PROMOTIONAL VIDEO POPUP -->
+  <div class="video-modal" id="videoModal" aria-hidden="true">
+    <div class="video-modal-content">
+      <button id="closeVideoBtn" class="close-video" aria-label="Close video">✕</button>
+
+      <h2>FIND IT Promotional Video</h2>
+
+      <div class="video-frame">
+        <iframe
+          id="promoVideo"
+          src=""
+          title="FIND IT Promotional Video"
+          allow="autoplay; encrypted-media; fullscreen"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
